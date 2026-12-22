@@ -1,5 +1,6 @@
 package net.tsuzuito.seasonalui.client.mixin;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -20,7 +21,13 @@ import java.util.Random;
 public class TitleScreenMixin {
 
     @Unique
+    private final Minecraft minecraft = Minecraft.getInstance();
+
+    @Unique
     private SeasonalUIConfig config = SeasonalUIConfig.getInstance();
+
+    @Unique
+    private static final Random RANDOM = new Random();
 
     @Unique
     private static final Identifier[] SNOW_TEXTURES = {
@@ -31,9 +38,6 @@ public class TitleScreenMixin {
     };
 
     @Unique
-    private static final Random RANDOM = new Random();
-
-    @Unique
     private List<SnowParticles> snowParticles = new ArrayList<>();
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -41,8 +45,8 @@ public class TitleScreenMixin {
         snowParticles.clear();
         for(int i = 0; i < config.snowAmount; i++){
             Identifier texture = SNOW_TEXTURES[RANDOM.nextInt(SNOW_TEXTURES.length)];
-            //graphics.blit(renderPipeline, textureIdentifier, x, y, textureStartX, textureStartY, renderWidth, renderHeight, textureWidth, textureHeight)
-            snowParticles.add(new SnowParticles(RenderPipelines.GUI_TEXTURED, texture, 0, -50, 0, 0, 9, 9, 3, 3));
+            //graphics.blit(Minecraft Instance, random, renderPipeline, textureIdentifier, x, y, textureStartX, textureStartY, renderWidth, renderHeight, textureWidth, textureHeight, smoothSnow, rotation)
+            snowParticles.add(new SnowParticles(minecraft, RANDOM, RenderPipelines.GUI_TEXTURED, texture, 0, -50, 0, 0, 9, 9, 3, 3, config.smoothSnowMovement, config.rotateSnow));
         }
     }
 

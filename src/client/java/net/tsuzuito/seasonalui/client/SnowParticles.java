@@ -9,6 +9,8 @@ import java.util.Random;
 
 public class SnowParticles {
 
+    private final Minecraft minecraft;
+    private final Random random;
     private final RenderPipeline renderPipeline;
     private final Identifier textureIdentifier;
     private int x;
@@ -19,11 +21,25 @@ public class SnowParticles {
     private final float renderHeight;
     private final float textureWidth;
     private final float textureHeight;
+    private final boolean smoothMovement;
+    private final boolean allowRotate;
 
-    private final Random random = new Random();
     private boolean movingRight = true;
 
-    public SnowParticles(RenderPipeline renderPipeline, Identifier textureIdentifier, int x, int y, int textureStartX, int textureStartY, float renderWidth, float renderHeight, float textureWidth, float textureHeight){
+    private final double startX;
+    private final double startY;
+    private final double phase;
+    private final long startTime;
+    private final double startRotation;
+    private final double rotationSpeed;
+
+    private static final double SPEED_Y = 35.0;
+    private static final double DRIFT_AMPLITUDE = 15.0;
+    private static final double DRIFT_FREQUENCY = 0.7;
+
+    public SnowParticles(Minecraft minecraft , Random random ,RenderPipeline renderPipeline, Identifier textureIdentifier, int x, int y, int textureStartX, int textureStartY, float renderWidth, float renderHeight, float textureWidth, float textureHeight, boolean smoothMovement, boolean allowRotate){
+        this.minecraft = minecraft;
+        this.random = random;
         this.renderPipeline = renderPipeline;
         this.textureIdentifier = textureIdentifier;
         this.textureStartX = textureStartX;
@@ -32,23 +48,37 @@ public class SnowParticles {
         this.renderHeight = renderHeight;
         this.textureWidth = textureWidth;
         this.textureHeight = textureHeight;
+        this.smoothMovement = smoothMovement;
+        this.allowRotate = allowRotate;
 
-        Minecraft minecraft = Minecraft.getInstance();
         int windowWidth = Math.max(1, minecraft.getWindow().getGuiScaledWidth());
         int windowHeight = Math.max(1, minecraft.getWindow().getGuiScaledHeight());
 
         this.x = random.nextInt(windowWidth);
         this.y = random.nextInt(windowHeight);
+
+        this.startX = random.nextDouble() * Math.max(1, windowWidth - (int) renderWidth);
+        this.startY = random.nextDouble() * windowHeight;
+
+        this.startTime = System.nanoTime();
+
+        //i hate math
+        this.phase = random.nextDouble() * Math.PI * 2;
+
+        this.startRotation = random.nextDouble() * Math.PI * 2;
+
+        double speed = 0.3 + random.nextDouble() * 1.2;
+
+        if (random.nextBoolean()) {
+            this.rotationSpeed = speed;
+        } else {
+            this.rotationSpeed = -speed;
+        }
     }
-
-
-    public void render(GuiGraphicsExtractor graphics) {
-        graphics.blit(renderPipeline, textureIdentifier, x, y, textureStartX, textureStartY, (int) renderWidth, (int) renderHeight, 3, 3, 3, 3);
-    }
-
 
     public void tick(){
-        Minecraft minecraft = Minecraft.getInstance();
+        if(smoothMovement){ return; }
+
         int windowWidth = minecraft.getWindow().getGuiScaledWidth();
         int windowHeight = minecraft.getWindow().getGuiScaledHeight();
         int spriteWidth = (int) renderWidth;
@@ -74,13 +104,90 @@ public class SnowParticles {
         }
 
         y += 1;
-        resetPosition(windowWidth, windowHeight);
+
+        if(y >= windowHeight){
+            y = -(int) renderHeight;
+            x = random.nextInt(Math.max(1, windowWidth - spriteWidth + 1));
+        }
     }
 
-    private void resetPosition(int windowWidth, int windowHeight) {
-        if (this.y >= windowHeight) {
-            this.y = -(int) renderHeight;
-            this.x = windowWidth > 0 ? random.nextInt(Math.max(1, windowWidth - (int) renderWidth + 1)) : 0;
+    public void render(GuiGraphicsExtractor graphics) {
+        double renderX;
+        double renderY;
+
+        double elapsed = (System.nanoTime() - startTime) / 1_000_000_000.0;
+
+        if (smoothMovement) {
+            //swing
+            int windowWidth = minecraft.getWindow().getGuiScaledWidth();
+            int windowHeight = minecraft.getWindow().getGuiScaledHeight();
+
+            double range = windowHeight + renderHeight;
+
+            renderY = (startY + SPEED_Y * elapsed + renderHeight) % range - renderHeight;
+
+            renderX = startX + DRIFT_AMPLITUDE * Math.sin(elapsed * DRIFT_FREQUENCY + phase);
+
+            renderX = Math.max(0, Math.min(windowWidth - renderWidth, renderX));
+
+        } else {
+            renderX = x;
+            renderY = y;
+        }
+
+        if (allowRotate) {
+            //Geometry Dash 2.1 rotate trigger
+            float rotation = (float) (startRotation + rotationSpeed * elapsed);
+
+            //save current transformation state
+            graphics.pose().pushMatrix();
+
+            //set Center of texture
+            graphics.pose().translate((float) (renderX + renderWidth / 2.0), (float) (renderY + renderHeight / 2.0));
+
+            //rotate
+            graphics.pose().rotate(rotation);
+
+            //render
+            graphics.blit(
+                    renderPipeline,
+                    textureIdentifier,
+                    -(int) (renderWidth / 2),
+                    -(int) (renderHeight / 2),
+                    textureStartX,
+                    textureStartY,
+                    (int) renderWidth,
+                    (int) renderHeight,
+                    (int) textureWidth,
+                    (int) textureHeight,
+                    (int) textureWidth,
+                    (int) textureHeight
+            );
+
+            //restore previous transformation state
+            graphics.pose().popMatrix();
+
+        } else {
+            // draw without rotation
+            graphics.pose().pushMatrix();
+
+            graphics.pose().translate((float) renderX, (float) renderY);
+
+            graphics.blit(
+                    renderPipeline,
+                    textureIdentifier,
+                    0,
+                    0,
+                    textureStartX,
+                    textureStartY,
+                    (int) renderWidth,
+                    (int) renderHeight,
+                    (int) textureWidth,
+                    (int) textureHeight,
+                    (int) textureWidth,
+                    (int) textureHeight
+            );
+            graphics.pose().popMatrix();
         }
     }
 }

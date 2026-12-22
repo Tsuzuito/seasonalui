@@ -4,7 +4,7 @@ import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.fabricmc.loader.api.FabricLoader;
-
+import net.minecraft.network.chat.Component;
 import net.tsuzuito.seasonalui.client.SeasonalUIClient;
 
 public class SeasonalUIConfig {
@@ -21,7 +21,33 @@ public class SeasonalUIConfig {
         return HANDLER.instance();
     }
 
+    @SerialEntry public Season overrideSeason = Season.AUTO;
+
     @SerialEntry public int snowAmount = 30;
+
+    @SerialEntry public boolean smoothSnowMovement = false;
+    @SerialEntry public boolean rotateSnow = false;
+
+    //extra
+    @SerialEntry public boolean uncappedMenuFps = false;
+
+    public enum Season {
+        AUTO("Auto"),
+        SPRING("Spring"),
+        SUMMER("Summer"),
+        AUTUMN("Autumn"),
+        WINTER("Winter");
+
+        private final String displayName;
+
+        Season(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public Component getDisplayName() {
+            return Component.literal(displayName);
+        }
+    }
 
     static{
         HANDLER.load();

@@ -1,16 +1,19 @@
 {
-	"required": true,
-	"package": "net.tsuzuito.seasonalui.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	},
-	"mixins": [
-		"TitleScreenMixin"
-	]
+  "required": true,
+  "package": "net.tsuzuito.seasonalui.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "ButtonMixin",
+    "FramerateLimitTrackerMixin",
+    "TitleScreenMixin"
+  ]
 }

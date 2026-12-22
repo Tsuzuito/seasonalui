@@ -1,11 +1,11 @@
 {
 	"schemaVersion": 1,
-	"id": "seasonal-ui",
+	"id": "seasonalui",
 	"version": "${version}",
 	"name": "Seasonal UI",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
-		"Me!"
+		"Tsuzuito"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
@@ -33,7 +33,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "${minecraft_version}.x",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
