@@ -64,6 +64,12 @@ public class SeasonalUIModMenu implements ModMenuApi {
                                 .controller(TickBoxControllerBuilder::create)
                                 .build())
 
+                        .option(Option.<Boolean>createBuilder().name(Component.literal("Textured Buttons"))
+                                .description(OptionDescription.of(Component.literal(" ")))
+                                .binding(defaults.texturedButtons, () -> config.texturedButtons, val -> config.texturedButtons = val)
+                                .controller(TickBoxControllerBuilder::create)
+                                .build())
+
                         .group(OptionGroup.createBuilder().name(Component.literal("Extra"))
                         .option(Option.<Boolean>createBuilder().name(Component.literal("Uncapped Menu FPS"))
                                 .description(OptionDescription.of(Component.literal("Allows the main menu to render at your configured FPS limit instead of being capped at 60 FPS")))

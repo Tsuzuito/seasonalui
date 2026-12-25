@@ -1,6 +1,7 @@
 package net.tsuzuito.seasonalui.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +13,7 @@ public class SeasonalUIClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-
+		ClientTickEvents.END_CLIENT_TICK.register(SnowParticleManager::tick);
 
 	}
 

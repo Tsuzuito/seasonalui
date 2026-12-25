@@ -3,15 +3,16 @@
 	"id": "seasonalui",
 	"version": "${version}",
 	"name": "Seasonal UI",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A bit of seasonality in the Minecraft UI: bringing winter, spring, summer, and autumn vibes to your screens and buttons",
 	"authors": [
 		"Tsuzuito"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/Tsuzuito",
+		"sources": "https://github.com/Tsuzuito/seasonalui",
+		"issues": "https://github.com/Tsuzuito/seasonalui/issues"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/seasonalui/icon.png",
 	"environment": "client",
 	"entrypoints": {

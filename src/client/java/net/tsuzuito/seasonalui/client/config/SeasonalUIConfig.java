@@ -23,10 +23,11 @@ public class SeasonalUIConfig {
 
     @SerialEntry public Season overrideSeason = Season.AUTO;
 
-    @SerialEntry public int snowAmount = 30;
+    @SerialEntry public int snowAmount = 40;
 
-    @SerialEntry public boolean smoothSnowMovement = false;
-    @SerialEntry public boolean rotateSnow = false;
+    @SerialEntry public boolean smoothSnowMovement = true;
+    @SerialEntry public boolean rotateSnow = true;
+    @SerialEntry public boolean texturedButtons = false;
 
     //extra
     @SerialEntry public boolean uncappedMenuFps = false;

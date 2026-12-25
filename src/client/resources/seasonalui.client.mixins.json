@@ -3,7 +3,6 @@
   "package": "net.tsuzuito.seasonalui.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-
   ],
   "injectors": {
     "defaultRequire": 1
@@ -12,8 +11,10 @@
     "requireAnnotations": true
   },
   "mixins": [
-    "ButtonMixin",
+    "AbstractButtonMixin",
     "FramerateLimitTrackerMixin",
+    "PauseScreenMixin",
+    "ScreenMixin",
     "TitleScreenMixin"
   ]
 }
