@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 
 import java.util.Map;
 import java.util.Random;
@@ -63,6 +64,10 @@ public final class SnowButtonRenderer {
             BUTTON_VARIANTS.put(button, variants);
         }
 
+        //fade
+        float alpha = button.getAlpha();
+        int color = ARGB.white(alpha);
+
         Identifier leftTexture = LEFT[variants.left()];
         Identifier middleTexture = MIDDLE[variants.middle()];
         Identifier rightTexture = RIGHT[variants.right()];
@@ -87,7 +92,8 @@ public final class SnowButtonRenderer {
                     segmentWidth,
                     TEXTURE_HEIGHT,
                     MIDDLE_WIDTH,
-                    TEXTURE_HEIGHT
+                    TEXTURE_HEIGHT,
+                    color
             );
 
             offset += segmentWidth;
@@ -104,7 +110,8 @@ public final class SnowButtonRenderer {
                 LEFT_WIDTH,
                 TEXTURE_HEIGHT,
                 LEFT_WIDTH,
-                TEXTURE_HEIGHT
+                TEXTURE_HEIGHT,
+                color
         );
 
         //right
@@ -118,7 +125,8 @@ public final class SnowButtonRenderer {
                 RIGHT_WIDTH,
                 TEXTURE_HEIGHT,
                 RIGHT_WIDTH,
-                TEXTURE_HEIGHT
+                TEXTURE_HEIGHT,
+                color
         );
     }
 }
