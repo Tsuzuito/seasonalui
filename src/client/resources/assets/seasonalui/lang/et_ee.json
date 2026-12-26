@@ -1,0 +1,29 @@
+{
+"modmenu.descriptionTranslation.seasonalui": "Veidi hooajalisust Minecrafti kasutajaliideses: talve, kevade, suve ja sügise meeleolu teie ekraanidel ja nuppudel.",
+"seasonalui.config.title": "Seasonal UI seaded",
+
+"seasonalui.config.category.general": "Üldine",
+
+"seasonalui.config.override_season": "Määra aastaaeg käsitsi (Soon™)",
+"seasonalui.config.override_season.description": "Võimaldab valida aastaaja käsitsi, eirates tegelikku aastaaega.",
+
+"seasonalui.config.always_holidays": "Alati pidulik meeleolu (Soon™)",
+"seasonalui.config.always_holidays.description": "Lubab pidulikud eriefektid kuupäevast sõltumata.",
+
+"seasonalui.config.snow_amount": "Lumehelveste hulk",
+"seasonalui.config.snow_amount.description": "Lumehelveste osakeste arv.",
+
+"seasonalui.config.smooth_snow": "Sujuv lumehelveste liikumine",
+"seasonalui.config.smooth_snow.description": "Lubab lumehelvestel sujuvalt liikuda.",
+
+"seasonalui.config.rotate_snow": "Lumehelveste pööramine",
+"seasonalui.config.rotate_snow.description": "Lubab lumehelvestel pöörata.",
+
+"seasonalui.config.button_decorations": "Nuppude kaunistused",
+"seasonalui.config.button_decorations.description": "Lisab nuppude peale dekoratiivseid elemente.",
+
+"seasonalui.config.category.extra": "Lisavalikud",
+
+"seasonalui.config.uncapped_menu_fps": "Piiramata FPS menüüs",
+"seasonalui.config.uncapped_menu_fps.description": "Võimaldab peamenüül töötada teie määratud FPS-i piiranguga, mitte sunnitud 60 FPS-i piiranguga."
+}

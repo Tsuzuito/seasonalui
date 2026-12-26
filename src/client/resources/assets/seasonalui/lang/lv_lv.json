@@ -1,0 +1,29 @@
+{
+"modmenu.descriptionTranslation.seasonalui": "Mazliet sezonālas noskaņas Minecraft saskarnē: ziemas, pavasara, vasaras un rudens noskaņa jūsu ekrānos un pogās.",
+"seasonalui.config.title": "Seasonal UI iestatījumi",
+
+"seasonalui.config.category.general": "Vispārīgi",
+
+"seasonalui.config.override_season": "Manuāli izvēlēties gadalaiku (Soon™)",
+"seasonalui.config.override_season.description": "Ļauj manuāli izvēlēties gadalaiku, ignorējot faktisko gadalaiku.",
+
+"seasonalui.config.always_holidays": "Vienmēr svētku noskaņa (Soon™)",
+"seasonalui.config.always_holidays.description": "Ieslēdz īpašus svētku efektus neatkarīgi no datuma.",
+
+"seasonalui.config.snow_amount": "Sniegpārslu daudzums",
+"seasonalui.config.snow_amount.description": "Sniegpārslu daļiņu skaits.",
+
+"seasonalui.config.smooth_snow": "Vienmērīga sniegpārslu kustība",
+"seasonalui.config.smooth_snow.description": "Ieslēdz vienmērīgu sniegpārslu kustību.",
+
+"seasonalui.config.rotate_snow": "Sniegpārslu rotācija",
+"seasonalui.config.rotate_snow.description": "Atļauj sniegpārslām rotēt.",
+
+"seasonalui.config.button_decorations": "Pogu dekorācijas",
+"seasonalui.config.button_decorations.description": "Pievieno dekoratīvus elementus virs pogām.",
+
+"seasonalui.config.category.extra": "Extra",
+
+"seasonalui.config.uncapped_menu_fps": "Noņemt FPS ierobežojumu izvēlnē",
+"seasonalui.config.uncapped_menu_fps.description": "Ļauj galvenajai izvēlnei darboties ar jūsu iestatīto FPS ierobežojumu, nevis piespiedu 60 FPS ierobežojumu."
+}

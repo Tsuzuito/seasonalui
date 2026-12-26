@@ -1,0 +1,31 @@
+{
+  "modmenu.descriptionTranslation.seasonalui": "A bit of seasonality in the Minecraft UI: bringing winter, spring, summer, and autumn vibes to your screens and buttons",
+  "seasonalui.config.title": "Seasonal UI Settings",
+
+  "seasonalui.config.category.general": "General",
+
+  "seasonalui.config.override_season": "Override Season (Soon™)",
+  "seasonalui.config.override_season.description": "Manually select the season, ignoring the real-world season.",
+
+  "seasonalui.config.always_holidays": "Always Holidays (Soon™)",
+  "seasonalui.config.always_holidays.description": "Enable holiday-themed special effects regardless of the day.",
+
+  "seasonalui.config.snow_amount": "Snow Amount",
+  "seasonalui.config.snow_amount.description": "Amount of snow particles.",
+
+  "seasonalui.config.smooth_snow": "Smooth Snow",
+  "seasonalui.config.smooth_snow.description": "Amount of snow particles.",
+
+  "seasonalui.config.rotate_snow": "Allow Snow Rotation",
+  "seasonalui.config.rotate_snow.description": "Allow Snow Rotation",
+
+  "seasonalui.config.button_decorations": "Button Decorations",
+  "seasonalui.config.button_decorations.description": "Button Decorations",
+
+
+
+  "seasonalui.config.category.extra": "Extra",
+
+  "seasonalui.config.uncapped_menu_fps": "Uncapped Menu FPS",
+  "seasonalui.config.uncapped_menu_fps.description": "Allows the main menu to render at your configured FPS limit instead of being capped at 60 FPS."
+}

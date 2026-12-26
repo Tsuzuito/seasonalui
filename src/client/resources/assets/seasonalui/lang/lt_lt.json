@@ -1,0 +1,29 @@
+{
+"modmenu.descriptionTranslation.seasonalui": "Šiek tiek sezoniškumo Minecraft sąsajoje: žiemos, pavasario, vasaros ir rudens nuotaikos jūsų ekranuose ir mygtukuose.",
+"seasonalui.config.title": "Seasonal UI nustatymai",
+
+"seasonalui.config.category.general": "Bendrieji",
+
+"seasonalui.config.override_season": "Rankiniu būdu pasirinkti metų laiką (Soon™)",
+"seasonalui.config.override_season.description": "Leidžia rankiniu būdu pasirinkti metų laiką, nepaisant tikrojo metų laiko.",
+
+"seasonalui.config.always_holidays": "Visada šventinė nuotaika (Soon™)",
+"seasonalui.config.always_holidays.description": "Įjungia specialiuosius šventinius efektus nepriklausomai nuo datos.",
+
+"seasonalui.config.snow_amount": "Snaigių kiekis",
+"seasonalui.config.snow_amount.description": "Snaigių dalelių skaičius.",
+
+"seasonalui.config.smooth_snow": "Tolygus snaigių judėjimas",
+"seasonalui.config.smooth_snow.description": "Įjungia tolygų snaigių judėjimą.",
+
+"seasonalui.config.rotate_snow": "Snaigių sukimasis",
+"seasonalui.config.rotate_snow.description": "Leidžia snaigėms suktis.",
+
+"seasonalui.config.button_decorations": "Mygtukų dekoracijos",
+"seasonalui.config.button_decorations.description": "Prideda dekoratyvinius elementus virš mygtukų.",
+
+"seasonalui.config.category.extra": "Papildomi",
+
+"seasonalui.config.uncapped_menu_fps": "Neriboti FPS meniu",
+"seasonalui.config.uncapped_menu_fps.description": "Leidžia pagrindiniam meniu veikti pagal jūsų nustatytą FPS ribą, o ne priverstinį 60 FPS apribojimą."
+}

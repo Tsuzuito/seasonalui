@@ -1,0 +1,31 @@
+{
+  "modmenu.descriptionTranslation.seasonalui": "Немного сезонности в Minecraft UI: зимнее, весеннее, летнее и осеннее настроение на экранах и кнопках",
+  "seasonalui.config.title": "Настройки Seasonal UI",
+
+  "seasonalui.config.category.general": "Основные",
+
+  "seasonalui.config.override_season": "Принудительныое время года (Soon™)",
+  "seasonalui.config.override_season.description": "Позволяет вручную выбрать время года, игнорируя реальное.",
+
+  "seasonalui.config.always_holidays": "Всегда праздник (Soon™)",
+  "seasonalui.config.always_holidays.description": "Включает специальные праздничные эффекты независимо от даты.",
+
+  "seasonalui.config.snow_amount": "Количество снега",
+  "seasonalui.config.snow_amount.description": "Количество частиц снега.",
+
+  "seasonalui.config.smooth_snow": "Плавные снежинки",
+  "seasonalui.config.smooth_snow.description": "Включает плавное движение снежинок.",
+
+  "seasonalui.config.rotate_snow": "Вращение снежинок",
+  "seasonalui.config.rotate_snow.description": "Разрешает вращение снежинок.",
+
+  "seasonalui.config.button_decorations": "Украшения кнопок",
+  "seasonalui.config.button_decorations.description": "Включает декоративные элементы поверх кнопок.",
+
+
+
+  "seasonalui.config.category.extra": "Экстра",
+
+  "seasonalui.config.uncapped_menu_fps": "Снять ограничение FPS в меню",
+  "seasonalui.config.uncapped_menu_fps.description": "Позволяет главному меню работать с установленным вами ограничением FPS вместо принудительного ограничения в 60 FPS."
+}

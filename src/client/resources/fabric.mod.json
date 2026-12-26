@@ -3,7 +3,7 @@
 	"id": "seasonalui",
 	"version": "${version}",
 	"name": "Seasonal UI",
-	"description": "A bit of seasonality in the Minecraft UI: bringing winter, spring, summer, and autumn vibes to your screens and buttons",
+	"description": "modmenu.descriptionTranslation.seasonalui",
 	"authors": [
 		"Tsuzuito"
 	],
@@ -36,6 +36,8 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "${minecraft_version}.x",
 		"java": ">=25",
-		"fabric-api": "*"
+
+		"fabric-api": "*",
+		"yet_another_config_lib_v3": "*"
 	}
 }

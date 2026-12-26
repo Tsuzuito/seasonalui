@@ -17,7 +17,7 @@ public abstract class AbstractButtonMixin {
     private void seasonalui$renderSnow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci){
         SeasonalUIConfig config = SeasonalUIConfig.getInstance();
 
-        if(!config.texturedButtons){ return; }
+        if(!config.buttonDecorations){ return; }
 
         AbstractButton button = (AbstractButton) (Object) this;
         SnowButtonRenderer.render(button, graphics);
