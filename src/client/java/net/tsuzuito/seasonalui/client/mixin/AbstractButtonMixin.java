@@ -16,7 +16,6 @@ public abstract class AbstractButtonMixin {
     @Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
     private void seasonalui$renderSnow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci){
         SeasonalUIConfig config = SeasonalUIConfig.getInstance();
-
         if(!config.buttonDecorations){ return; }
 
         AbstractButton button = (AbstractButton) (Object) this;
