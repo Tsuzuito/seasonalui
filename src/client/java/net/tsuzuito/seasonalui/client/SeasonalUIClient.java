@@ -14,7 +14,9 @@ public class SeasonalUIClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientTickEvents.END_CLIENT_TICK.register(SnowParticleManager::tick);
-
+//		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+//			SeasonManager.onPlayerJoin();
+//		});
 	}
 
 	public static Identifier id(String path) {
