@@ -3,7 +3,7 @@
 	"id": "seasonalui",
 	"version": "${version}",
 	"name": "Seasonal UI",
-	"description": "modmenu.descriptionTranslation.seasonalui",
+	"description": "A bit of seasonality in the Minecraft UI: bringing winter, spring, summer, and autumn vibes to your screens and buttons",
 	"authors": [
 		"Tsuzuito"
 	],

@@ -13,8 +13,12 @@
   "mixins": [
     "AbstractButtonMixin",
     "FramerateLimitTrackerMixin",
+    "InventoryScreenMixin",
+    "LocalTimeMixin",
     "PauseScreenMixin",
     "ScreenMixin",
-    "TitleScreenMixin"
+    "SpecialDatesMixin",
+    "TitleScreenMixin",
+    "accessor.AbstractContainerScreenAccessor"
   ]
 }

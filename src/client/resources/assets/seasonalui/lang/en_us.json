@@ -1,5 +1,4 @@
 {
-  "modmenu.descriptionTranslation.seasonalui": "A bit of seasonality in the Minecraft UI: bringing winter, spring, summer, and autumn vibes to your screens and buttons",
   "seasonalui.config.title": "Seasonal UI Settings",
 
   "seasonalui.config.category.general": "General",
@@ -8,7 +7,7 @@
   "seasonalui.config.override_season.description": "Manually select the season, ignoring the real-world season.",
 
   "seasonalui.config.always_holidays": "Always Holidays (Soon™)",
-  "seasonalui.config.always_holidays.description": "Enable holiday-themed special effects regardless of the day.",
+  "seasonalui.config.always_holidays.description": "Enable holiday-themed special effects regardless of the day. \n\n§cSome effects may require a game restart",
 
   "seasonalui.config.snow_amount": "Snow Amount",
   "seasonalui.config.snow_amount.description": "Amount of snow particles.",
